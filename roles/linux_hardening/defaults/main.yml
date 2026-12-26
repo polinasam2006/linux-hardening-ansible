@@ -1,0 +1,42 @@
+---
+# Управление отдельными функциональными блоками
+hardening_manage_packages: true
+hardening_manage_ssh: true
+hardening_manage_sysctl: true
+hardening_manage_audit: true
+hardening_manage_services: true
+hardening_manage_permissions: true
+hardening_manage_firewall: false
+hardening_manage_automatic_updates: true
+
+# SSH: парольная аутентификация оставлена включённой по умолчанию,
+# чтобы не заблокировать доступ при отсутствии настроенных SSH-ключей.
+hardening_ssh_port: 22
+hardening_ssh_permit_root_login: "no"
+hardening_ssh_password_authentication: "yes"
+hardening_ssh_pubkey_authentication: "yes"
+hardening_ssh_max_auth_tries: 4
+hardening_ssh_login_grace_time: 60
+hardening_ssh_x11_forwarding: "no"
+
+hardening_sysctl_settings:
+  net.ipv4.ip_forward: "0"
+  net.ipv4.conf.all.accept_redirects: "0"
+  net.ipv4.conf.default.accept_redirects: "0"
+  net.ipv4.conf.all.send_redirects: "0"
+  net.ipv4.conf.default.send_redirects: "0"
+  net.ipv4.tcp_syncookies: "1"
+
+hardening_audit_rules:
+  - "-w /etc/passwd -p wa -k identity"
+  - "-w /etc/group -p wa -k identity"
+  - "-w /etc/shadow -p wa -k identity"
+  - "-w /etc/sudoers -p wa -k scope"
+  - "-w /etc/ssh/sshd_config -p wa -k sshd"
+
+# Файлы, для которых роль устанавливает консервативные права доступа.
+hardening_protected_files:
+  - path: /etc/ssh/sshd_config
+    owner: root
+    group: root
+    mode: "0600"

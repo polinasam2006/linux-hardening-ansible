@@ -1,0 +1,13 @@
+---
+- name: Enable and start firewalld
+  ansible.builtin.service:
+    name: firewalld
+    enabled: true
+    state: started
+
+- name: Allow SSH service through firewalld
+  ansible.posix.firewalld:
+    port: "{{ hardening_ssh_port }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled

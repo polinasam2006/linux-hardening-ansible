@@ -1,0 +1,13 @@
+---
+- name: Ensure SSH service is enabled and running
+  ansible.builtin.service:
+    name: "{{ 'ssh' if ansible_os_family == 'Debian' else 'sshd' }}"
+    enabled: true
+    state: started
+
+- name: Ensure audit service is enabled and running
+  ansible.builtin.service:
+    name: auditd
+    enabled: true
+    state: started
+  when: hardening_manage_audit | bool

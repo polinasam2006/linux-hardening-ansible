@@ -1,0 +1,8 @@
+---
+- name: Apply permissions to selected protected files
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+  loop: "{{ hardening_protected_files }}"

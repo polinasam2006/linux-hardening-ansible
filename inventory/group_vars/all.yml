@@ -1,0 +1,20 @@
+---
+# Общие параметры роли. Перед применением проверьте их для своей среды.
+hardening_manage_firewall: false
+hardening_ssh_port: 22
+hardening_ssh_permit_root_login: "no"
+hardening_ssh_password_authentication: "yes"
+hardening_ssh_pubkey_authentication: "yes"
+
+# Базовые параметры ядра. Для маршрутизаторов и специальных серверов
+# значения могут требовать корректировки.
+hardening_sysctl_settings:
+  net.ipv4.ip_forward: "0"
+  net.ipv4.conf.all.accept_redirects: "0"
+  net.ipv4.conf.default.accept_redirects: "0"
+  net.ipv4.conf.all.send_redirects: "0"
+  net.ipv4.conf.default.send_redirects: "0"
+  net.ipv4.tcp_syncookies: "1"
+
+hardening_manage_audit: true
+hardening_manage_automatic_updates: true

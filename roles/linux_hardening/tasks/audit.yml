@@ -1,0 +1,20 @@
+---
+- name: Install audit package
+  ansible.builtin.package:
+    name: "{{ 'auditd' if ansible_os_family == 'Debian' else 'audit' }}"
+    state: present
+
+- name: Deploy persistent audit rules
+  ansible.builtin.copy:
+    content: "{{ hardening_audit_rules | join('\n') }}\n"
+    dest: /etc/audit/rules.d/99-ansible-hardening.rules
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Reload audit rules
+
+- name: Enable and start audit service
+  ansible.builtin.service:
+    name: auditd
+    enabled: true
+    state: started

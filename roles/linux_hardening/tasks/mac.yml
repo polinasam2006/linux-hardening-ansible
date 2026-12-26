@@ -1,0 +1,24 @@
+---
+- name: Check AppArmor status on Debian
+  ansible.builtin.command: aa-status
+  register: hardening_apparmor_status
+  changed_when: false
+  failed_when: false
+  when: ansible_os_family == 'Debian'
+
+- name: Display AppArmor status when available
+  ansible.builtin.debug:
+    msg: "{{ hardening_apparmor_status.stdout | default('AppArmor status command is unavailable') }}"
+  when: ansible_os_family == 'Debian'
+
+- name: Read SELinux mode on RedHat family
+  ansible.builtin.command: getenforce
+  register: hardening_selinux_mode
+  changed_when: false
+  failed_when: false
+  when: ansible_os_family == 'RedHat'
+
+- name: Display SELinux mode
+  ansible.builtin.debug:
+    msg: "SELinux mode: {{ hardening_selinux_mode.stdout | default('unknown') }}"
+  when: ansible_os_family == 'RedHat'

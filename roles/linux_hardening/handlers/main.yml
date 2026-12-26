@@ -1,0 +1,9 @@
+---
+- name: Restart SSH
+  ansible.builtin.service:
+    name: "{{ 'ssh' if ansible_os_family == 'Debian' else 'sshd' }}"
+    state: restarted
+
+- name: Reload audit rules
+  ansible.builtin.command: augenrules --load
+  changed_when: true

@@ -1,0 +1,6 @@
+*.retry
+.vault-pass
+.vault_password
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,9 @@
+---
+- name: Apply kernel parameters
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    sysctl_file: /etc/sysctl.d/99-ansible-linux-hardening.conf
+    state: present
+    reload: true
+  loop: "{{ hardening_sysctl_settings | dict2items }}"

@@ -1,0 +1,8 @@
+# Managed by Ansible. Local changes may be overwritten.
+Port {{ hardening_ssh_port }}
+PermitRootLogin {{ hardening_ssh_permit_root_login }}
+PasswordAuthentication {{ hardening_ssh_password_authentication }}
+PubkeyAuthentication {{ hardening_ssh_pubkey_authentication }}
+MaxAuthTries {{ hardening_ssh_max_auth_tries }}
+LoginGraceTime {{ hardening_ssh_login_grace_time }}
+X11Forwarding {{ hardening_ssh_x11_forwarding }}

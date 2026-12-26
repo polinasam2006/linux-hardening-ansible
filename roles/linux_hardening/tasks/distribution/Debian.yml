@@ -1,0 +1,30 @@
+---
+- name: Install Debian-specific security packages
+  ansible.builtin.apt:
+    name:
+      - unattended-upgrades
+      - ufw
+      - apparmor
+      - apparmor-utils
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+  when: hardening_manage_packages | bool
+
+- name: Configure unattended-upgrades periodic execution
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+  when: hardening_manage_automatic_updates | bool
+
+- name: Enable apt periodic upgrade timer
+  ansible.builtin.systemd:
+    name: apt-daily-upgrade.timer
+    enabled: true
+    state: started
+  when: hardening_manage_automatic_updates | bool

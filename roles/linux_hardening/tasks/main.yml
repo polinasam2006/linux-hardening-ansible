@@ -1,0 +1,57 @@
+---
+- name: Validate supported operating system
+  ansible.builtin.assert:
+    that:
+      - >-
+        (ansible_os_family == 'Debian' and ansible_distribution_major_version == '12')
+        or
+        (ansible_os_family == 'RedHat' and ansible_distribution == 'AlmaLinux'
+        and ansible_distribution_major_version == '9')
+    fail_msg: >-
+      This project is intended for Debian 12 and AlmaLinux 9.
+      Detected {{ ansible_distribution }} {{ ansible_distribution_version }}.
+
+- name: Include common package tasks
+  ansible.builtin.import_tasks: packages.yml
+  tags: [packages]
+
+- name: Include distribution-specific tasks
+  ansible.builtin.include_tasks: "distribution/{{ ansible_os_family }}.yml"
+  tags: [distribution]
+
+- name: Configure SSH
+  ansible.builtin.import_tasks: ssh.yml
+  when: hardening_manage_ssh | bool
+  tags: [ssh]
+
+- name: Configure kernel parameters
+  ansible.builtin.import_tasks: sysctl.yml
+  when: hardening_manage_sysctl | bool
+  tags: [sysctl]
+
+- name: Configure audit subsystem
+  ansible.builtin.import_tasks: audit.yml
+  when: hardening_manage_audit | bool
+  tags: [audit]
+
+- name: Configure service state
+  ansible.builtin.import_tasks: services.yml
+  when: hardening_manage_services | bool
+  tags: [services]
+
+- name: Configure protected file permissions
+  ansible.builtin.import_tasks: permissions.yml
+  when: hardening_manage_permissions | bool
+  tags: [permissions]
+
+- name: Configure firewall
+  ansible.builtin.include_tasks:
+    file: "firewall/{{ 'Debian' if ansible_os_family == 'Debian' else 'RedHat' }}.yml"
+    apply:
+      tags: [firewall]
+  when: hardening_manage_firewall | bool
+  tags: [firewall]
+
+- name: Check mandatory access control
+  ansible.builtin.import_tasks: mac.yml
+  tags: [mac]

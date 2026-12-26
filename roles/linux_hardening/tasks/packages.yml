@@ -1,0 +1,7 @@
+---
+- name: Install common security-related packages
+  ansible.builtin.package:
+    name:
+      - openssh-server
+    state: present
+  when: hardening_manage_packages | bool
